@@ -1,0 +1,94 @@
+<section class="page-section">
+  <div class="page-container form-page">
+    <div class="page-header compact">
+      <div>
+        <span class="eyebrow">Formulaire etudiant</span>
+        <h1>{{ isEditMode ? 'Modifier un etudiant' : 'Ajouter un etudiant' }}</h1>
+        <p>Conservez un formulaire simple, lisible et connecte a vos formations.</p>
+      </div>
+      <a routerLink="/etudiants" class="btn-secondary">Retour a la liste</a>
+    </div>
+
+    <section class="panel form-panel">
+      <div *ngIf="errorMessage" class="state-box error-state">
+        <p>{{ errorMessage }}</p>
+      </div>
+
+      <form [formGroup]="formValue" class="form-grid" (ngSubmit)="submit()">
+        <div class="field field-full">
+          <span>Photo de profil</span>
+          <div class="photo-picker">
+            <div class="photo-preview" [class.has-image]="photoPreview">
+              <img *ngIf="photoPreview" [src]="photoPreview" alt="Photo etudiant" />
+              <span *ngIf="!photoPreview">{{ getInitials() }}</span>
+            </div>
+            <div class="photo-copy">
+              <label class="btn-secondary upload-button">
+                Choisir une image
+                <input type="file" accept=".jpg,.jpeg,.png,image/png,image/jpeg" (change)="onPhotoSelected($event)" hidden />
+              </label>
+              <p>Formats acceptes : JPG, JPEG, PNG. Taille max : 2 Mo.</p>
+            </div>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Prenom</span>
+          <input type="text" formControlName="prenom" placeholder="Ex: Sara" />
+          <small *ngIf="formValue.get('prenom')?.hasError('required') && formValue.get('prenom')?.touched">Le prenom est requis.</small>
+          <small *ngIf="formValue.get('prenom')?.hasError('minlength') && formValue.get('prenom')?.touched">Le prenom doit contenir au moins 2 caracteres.</small>
+        </label>
+
+        <label class="field">
+          <span>Nom</span>
+          <input type="text" formControlName="nom" placeholder="Ex: Ben Ali" />
+          <small *ngIf="formValue.get('nom')?.hasError('required') && formValue.get('nom')?.touched">Le nom est requis.</small>
+          <small *ngIf="formValue.get('nom')?.hasError('minlength') && formValue.get('nom')?.touched">Le nom doit contenir au moins 2 caracteres.</small>
+        </label>
+
+        <label class="field field-full">
+          <span>Email</span>
+          <input type="email" formControlName="email" placeholder="Ex: sara@email.com" [class.input-error]="formValue.get('email')?.invalid && formValue.get('email')?.touched" />
+          <small *ngIf="formValue.get('email')?.hasError('required') && formValue.get('email')?.touched">L email est requis.</small>
+          <small *ngIf="formValue.get('email')?.hasError('email') && formValue.get('email')?.touched">Entrez un email valide.</small>
+          <small *ngIf="formValue.get('email')?.hasError('duplicate') && formValue.get('email')?.touched">Cet email est deja utilise par un autre etudiant.</small>
+        </label>
+
+        <label class="field">
+          <span>Age</span>
+          <input type="number" formControlName="age" placeholder="18" />
+          <small *ngIf="formValue.get('age')?.invalid && formValue.get('age')?.touched">L age doit etre entre 16 et 60.</small>
+        </label>
+
+        <label class="field">
+          <span>Niveau</span>
+          <select formControlName="niveau">
+            <option value="">Choisir un niveau</option>
+            <option value="L1">L1</option>
+            <option value="L2">L2</option>
+            <option value="L3">L3</option>
+            <option value="M1">M1</option>
+            <option value="M2">M2</option>
+          </select>
+          <small *ngIf="formValue.get('niveau')?.invalid && formValue.get('niveau')?.touched">Le niveau est requis.</small>
+        </label>
+
+        <label class="field field-full">
+          <span>Formation</span>
+          <select formControlName="formation">
+            <option value="">Choisir une formation</option>
+            <option *ngFor="let formation of formations" [value]="formation.id">{{ formation.nom }}</option>
+          </select>
+          <small *ngIf="formValue.get('formation')?.invalid && formValue.get('formation')?.touched">La formation est requise.</small>
+        </label>
+
+        <div class="form-actions">
+          <a routerLink="/etudiants" class="btn-secondary">Annuler</a>
+          <button type="submit" class="btn-primary" [disabled]="isLoading">
+            {{ isLoading ? 'Enregistrement...' : (isEditMode ? 'Mettre a jour' : 'Ajouter') }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</section>

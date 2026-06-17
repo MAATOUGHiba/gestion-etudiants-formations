@@ -1,0 +1,54 @@
+<section class="page-section">
+  <div class="page-container">
+    <div class="page-header compact">
+      <div>
+        <span class="eyebrow">Fiche etudiant</span>
+        <h1>Details de l etudiant</h1>
+        <p>Consultez les informations completes avant une modification.</p>
+      </div>
+      <a routerLink="/etudiants" class="btn-secondary">Retour a la liste</a>
+    </div>
+
+    <div *ngIf="isLoading" class="state-box">
+      <div class="loader"></div>
+      <p>Chargement de la fiche...</p>
+    </div>
+
+    <div *ngIf="!isLoading && errorMessage" class="state-box error-state">
+      <p>{{ errorMessage }}</p>
+    </div>
+
+    <section *ngIf="!isLoading && etudiant" class="panel detail-panel">
+      <div class="detail-hero">
+        <div class="detail-photo">
+          <img *ngIf="etudiant.photo" [src]="api.getPhotoUrl(etudiant.photo)" alt="Photo etudiant" />
+          <div *ngIf="!etudiant.photo" class="detail-avatar">{{ initials }}</div>
+        </div>
+        <div>
+          <h2>{{ etudiant.prenom }} {{ etudiant.nom }}</h2>
+          <p>{{ etudiant.email }}</p>
+        </div>
+        <a [routerLink]="['/etudiants/modifier', etudiant.id]" class="btn-primary">Modifier</a>
+      </div>
+
+      <div class="detail-grid">
+        <article class="detail-card">
+          <span>Age</span>
+          <strong>{{ etudiant.age }} ans</strong>
+        </article>
+        <article class="detail-card">
+          <span>Niveau</span>
+          <strong>{{ etudiant.niveau }}</strong>
+        </article>
+        <article class="detail-card">
+          <span>Formation</span>
+          <strong>{{ formationName }}</strong>
+        </article>
+        <article class="detail-card">
+          <span>Date de creation</span>
+          <strong>{{ etudiant.createdAt | date: 'dd/MM/yyyy' }}</strong>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>

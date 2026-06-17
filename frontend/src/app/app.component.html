@@ -1,0 +1,6 @@
+<div class="app-shell">
+  <app-navbar *ngIf="showNavbar"></app-navbar>
+  <main class="app-content" [class.auth-layout]="!showNavbar">
+    <router-outlet></router-outlet>
+  </main>
+</div>

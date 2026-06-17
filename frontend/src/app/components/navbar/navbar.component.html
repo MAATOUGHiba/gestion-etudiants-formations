@@ -1,0 +1,40 @@
+<header class="topbar">
+  <div class="page-container topbar-inner">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="brand-logo">
+          <span class="brand-orbit orbit-a"></span>
+          <span class="brand-orbit orbit-b"></span>
+          <span class="brand-core">EF</span>
+        </span>
+      </span>
+      <span class="brand-copy">
+        <strong>Gestion des Étudiants et Formations</strong>
+        <small>Plateforme académique de pilotage et de suivi</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" (click)="toggleMenu()" aria-label="Ouvrir le menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" [class.open]="isMenuOpen">
+      <a
+        *ngIf="authService.isAuthenticated()"
+        routerLink="/"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLinkActive="active-link"
+        (click)="closeMenu()"
+      >
+        Dashboard
+      </a>
+      <a routerLink="/etudiants" routerLinkActive="active-link" (click)="closeMenu()">Etudiants</a>
+      <a routerLink="/formations" routerLinkActive="active-link" (click)="closeMenu()">Formations</a>
+      <a *ngIf="authService.isAuthenticated()" class="nav-button" routerLink="/etudiants/ajouter" (click)="closeMenu()">Ajouter un etudiant</a>
+      <a *ngIf="!authService.isAuthenticated()" class="nav-button" routerLink="/login" (click)="closeMenu()">Connexion admin</a>
+      <button *ngIf="authService.isAuthenticated()" type="button" class="logout-button" (click)="logout()">Déconnexion</button>
+    </nav>
+  </div>
+</header>

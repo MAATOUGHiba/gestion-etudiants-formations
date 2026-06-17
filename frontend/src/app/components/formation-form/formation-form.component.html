@@ -1,0 +1,48 @@
+<section class="page-section">
+  <div class="page-container form-page">
+    <div class="page-header compact">
+      <div>
+        <span class="eyebrow">Formulaire formation</span>
+        <h1>{{ isEditMode ? 'Modifier une formation' : 'Ajouter une formation' }}</h1>
+        <p>Gardez un catalogue propre et facile a maintenir.</p>
+      </div>
+      <a routerLink="/formations" class="btn-secondary">Retour aux formations</a>
+    </div>
+
+    <section class="panel form-panel">
+      <div *ngIf="errorMessage" class="state-box error-state">
+        <p>{{ errorMessage }}</p>
+      </div>
+
+      <form [formGroup]="formValue" class="form-grid" (ngSubmit)="submit()">
+        <label class="field field-full">
+          <span>Nom</span>
+          <input type="text" formControlName="nom" placeholder="Ex: Genie Informatique" />
+          <small *ngIf="formValue.get('nom')?.invalid && formValue.get('nom')?.touched">Le nom est requis.</small>
+        </label>
+
+        <label class="field">
+          <span>Domaine</span>
+          <input type="text" formControlName="domaine" placeholder="Ex: Informatique" />
+        </label>
+
+        <label class="field">
+          <span>Duree</span>
+          <input type="text" formControlName="duree" placeholder="Ex: 3 ans" />
+        </label>
+
+        <label class="field field-full">
+          <span>Description</span>
+          <textarea formControlName="description" rows="4" placeholder="Resume de la formation"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <a routerLink="/formations" class="btn-secondary">Annuler</a>
+          <button type="submit" class="btn-primary" [disabled]="isLoading">
+            {{ isLoading ? 'Enregistrement...' : (isEditMode ? 'Mettre a jour' : 'Ajouter') }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</section>

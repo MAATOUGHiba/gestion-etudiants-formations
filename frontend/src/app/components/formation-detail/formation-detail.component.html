@@ -1,0 +1,55 @@
+<section class="page-section">
+  <div class="page-container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Fiche formation</span>
+        <h1>Details de la formation</h1>
+        <p>Consultez les informations principales du programme selectionne.</p>
+      </div>
+      <div class="action-row">
+        <a routerLink="/formations" class="btn-ghost">Retour a la liste</a>
+        <a *ngIf="formation" [routerLink]="['/formations/modifier', formation.id]" class="btn-primary">Modifier</a>
+      </div>
+    </div>
+
+    <div *ngIf="isLoading" class="state-box">
+      <div class="loader"></div>
+      <p>Chargement de la formation...</p>
+    </div>
+
+    <div *ngIf="!isLoading && errorMessage" class="state-box error-state">
+      <p>{{ errorMessage }}</p>
+    </div>
+
+    <section *ngIf="!isLoading && formation" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>{{ formation.nom }}</h2>
+          <p>{{ formation.domaine || 'Domaine non precise' }}</p>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <article class="detail-card">
+          <span class="detail-label">Description</span>
+          <p>{{ formation.description || 'Aucune description disponible.' }}</p>
+        </article>
+
+        <article class="detail-card">
+          <span class="detail-label">Duree</span>
+          <p>{{ formation.duree || 'Non precisee' }}</p>
+        </article>
+
+        <article class="detail-card">
+          <span class="detail-label">Creation</span>
+          <p>{{ formation.createdAt | date: 'dd/MM/yyyy' }}</p>
+        </article>
+
+        <article class="detail-card">
+          <span class="detail-label">Derniere mise a jour</span>
+          <p>{{ formation.updatedAt | date: 'dd/MM/yyyy' }}</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>

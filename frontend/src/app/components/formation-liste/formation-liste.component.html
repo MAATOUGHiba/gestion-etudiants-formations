@@ -1,0 +1,67 @@
+<section class="page-section">
+  <div class="page-container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Catalogue des formations</span>
+        <h1>Liste des formations</h1>
+        <p>Centralisez vos programmes et gardez une vue claire sur leur contenu.</p>
+      </div>
+      <a routerLink="/formations/ajouter" class="btn-primary">Ajouter une formation</a>
+    </div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Recherche</h2>
+          <p>Filtrez les formations par nom, domaine, duree ou description.</p>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Recherche</span>
+        <input type="text" [(ngModel)]="searchText" (input)="applyFilter()" placeholder="Business Intelligence, Informatique..." />
+      </label>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Programmes disponibles</h2>
+          <p>{{ filteredFormations.length }} formation(s) affichee(s) sur {{ formations.length }}</p>
+        </div>
+      </div>
+
+      <div *ngIf="isLoading" class="state-box">
+        <div class="loader"></div>
+        <p>Chargement des formations...</p>
+      </div>
+
+      <div *ngIf="!isLoading && errorMessage" class="state-box error-state">
+        <p>{{ errorMessage }}</p>
+      </div>
+
+      <div *ngIf="!isLoading && !errorMessage && filteredFormations.length" class="card-grid">
+        <article class="info-card" *ngFor="let formation of filteredFormations">
+          <div class="card-icon">FR</div>
+          <h3>{{ formation.nom }}</h3>
+          <p>{{ formation.description || 'Aucune description ajoutee pour le moment.' }}</p>
+          <div class="meta-row">
+            <span class="tag" *ngIf="formation.domaine">{{ formation.domaine }}</span>
+            <span class="tag" *ngIf="formation.duree">{{ formation.duree }}</span>
+          </div>
+          <div class="action-row">
+            <a [routerLink]="['/formations', formation.id]" class="btn-ghost">Details</a>
+            <a [routerLink]="['/formations/modifier', formation.id]" class="btn-ghost">Modifier</a>
+            <button type="button" class="btn-danger" (click)="deleteFormation(formation)">Supprimer</button>
+          </div>
+        </article>
+      </div>
+
+      <div *ngIf="!isLoading && !errorMessage && !filteredFormations.length" class="empty-state">
+        <h3>Aucune formation trouvee</h3>
+        <p>Essayez une autre recherche ou ajoutez une nouvelle formation.</p>
+        <a routerLink="/formations/ajouter" class="btn-primary">Creer une formation</a>
+      </div>
+    </section>
+  </div>
+</section>

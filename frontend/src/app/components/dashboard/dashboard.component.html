@@ -1,0 +1,91 @@
+<section class="page-section">
+  <div class="page-container">
+    <section class="hero-card">
+      <div>
+        <span class="eyebrow">Dashboard principal</span>
+        <h1>Gestion d etudiants et formations</h1>
+
+        <div class="hero-actions">
+          <a routerLink="/etudiants" class="btn-primary">Voir les etudiants</a>
+          <a routerLink="/formations" class="btn-secondary">Voir les formations</a>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <strong>{{ etudiants.length }}</strong>
+        <span>Etudiants suivis</span>
+      </div>
+    </section>
+
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span>Total etudiants</span>
+        <strong>{{ etudiants.length }}</strong>
+        <p>Population actuelle</p>
+      </article>
+      <article class="stat-card alt">
+        <span>Total formations</span>
+        <strong>{{ formations.length }}</strong>
+        <p>Programmes actifs</p>
+      </article>
+      <article class="stat-card soft">
+        <span>Niveaux geres</span>
+        <strong>5</strong>
+        <p>L1 a M2</p>
+      </article>
+    </div>
+
+    <div class="dashboard-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Acces rapide</h2>
+
+          </div>
+        </div>
+        <div class="shortcut-grid">
+          <a routerLink="/etudiants/ajouter" class="shortcut-card">
+            <strong>Ajouter un etudiant</strong>
+            <span>Creer une nouvelle fiche etudiant.</span>
+          </a>
+          <a routerLink="/formations/ajouter" class="shortcut-card">
+            <strong>Ajouter une formation</strong>
+            <span>Mettre a jour votre catalogue.</span>
+          </a>
+          <a routerLink="/etudiants" class="shortcut-card">
+            <strong>Filtrer la liste</strong>
+            <span>Rechercher par nom, niveau ou formation.</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Derniers etudiants</h2>
+            <p>Apercu rapide des fiches disponibles.</p>
+          </div>
+        </div>
+
+        <div *ngIf="isLoading" class="state-box">
+          <div class="loader"></div>
+          <p>Chargement du tableau de bord...</p>
+        </div>
+
+        <div *ngIf="!isLoading && recentEtudiants.length" class="list-stack">
+          <a class="list-item" *ngFor="let etudiant of recentEtudiants" [routerLink]="['/etudiants', etudiant.id]">
+            <div>
+              <strong>{{ etudiant.prenom }} {{ etudiant.nom }}</strong>
+              <p>{{ etudiant.email }}</p>
+            </div>
+            <span class="tag">{{ etudiant.niveau }}</span>
+          </a>
+        </div>
+
+        <div *ngIf="!isLoading && !recentEtudiants.length" class="empty-state compact-empty">
+          <h3>Pas encore de donnees</h3>
+          <p>Ajoutez un etudiant pour alimenter le dashboard.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>

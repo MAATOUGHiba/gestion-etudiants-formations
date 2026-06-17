@@ -1,0 +1,132 @@
+<section class="page-section">
+  <div class="page-container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Gestion des etudiants</span>
+        <h1>Liste des etudiants</h1>
+        <p>Recherchez, filtrez et suivez chaque etudiant dans une interface plus claire.</p>
+      </div>
+      <a routerLink="/etudiants/ajouter" class="btn-primary">Ajouter un etudiant</a>
+    </div>
+
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span>Total</span>
+        <strong>{{ etudiants.length }}</strong>
+        <p>Etudiants inscrits</p>
+      </article>
+      <article class="stat-card alt">
+        <span>Formations</span>
+        <strong>{{ formations.length }}</strong>
+        <p>Programmes disponibles</p>
+      </article>
+      <article class="stat-card soft">
+        <span>Resultats</span>
+        <strong>{{ filteredEtudiants.length }}</strong>
+        <p>Apres filtrage</p>
+      </article>
+    </div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Recherche et filtres</h2>
+          <p>Filtrez par nom, email, formation ou niveau.</p>
+        </div>
+      </div>
+
+      <div class="filter-grid">
+        <label class="field">
+          <span>Recherche</span>
+          <input type="text" [(ngModel)]="searchText" (input)="applyFilters()" placeholder="Nom, prenom ou email" />
+        </label>
+
+        <label class="field">
+          <span>Formation</span>
+          <select [(ngModel)]="selectedFormation" (change)="applyFilters()">
+            <option value="">Toutes les formations</option>
+            <option *ngFor="let formation of formations" [value]="formation.id">{{ formation.nom }}</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Niveau</span>
+          <select [(ngModel)]="selectedNiveau" (change)="applyFilters()">
+            <option value="">Tous les niveaux</option>
+            <option value="L1">L1</option>
+            <option value="L2">L2</option>
+            <option value="L3">L3</option>
+            <option value="M1">M1</option>
+            <option value="M2">M2</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Etudiants</h2>
+          <p>Accedez rapidement aux informations des etudiants.</p>
+        </div>
+      </div>
+
+      <div *ngIf="isLoading" class="state-box">
+        <div class="loader"></div>
+        <p>Chargement des etudiants...</p>
+      </div>
+
+      <div *ngIf="!isLoading && errorMessage" class="state-box error-state">
+        <p>{{ errorMessage }}</p>
+      </div>
+
+      <div *ngIf="!isLoading && !errorMessage && filteredEtudiants.length" class="table-shell">
+        <table class="modern-table">
+          <thead>
+            <tr>
+              <th>Etudiant</th>
+              <th>Email</th>
+              <th>Age</th>
+              <th>Niveau</th>
+              <th>Formation</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let etudiant of filteredEtudiants">
+              <td>
+                <div class="person-cell">
+                  <div class="avatar-frame">
+                    <img *ngIf="etudiant.photo" class="student-photo" [src]="api.getPhotoUrl(etudiant.photo)" alt="Photo etudiant" />
+                    <span *ngIf="!etudiant.photo" class="avatar">{{ getInitials(etudiant) }}</span>
+                  </div>
+                  <div>
+                    <strong>{{ etudiant.prenom }} {{ etudiant.nom }}</strong>
+                    <small>{{ etudiant.createdAt | date: 'dd/MM/yyyy' }}</small>
+                  </div>
+                </div>
+              </td>
+              <td>{{ etudiant.email }}</td>
+              <td>{{ etudiant.age }} ans</td>
+              <td><span class="tag">{{ etudiant.niveau }}</span></td>
+              <td>{{ getFormationName(etudiant) }}</td>
+              <td>
+                <div class="action-row">
+                  <a [routerLink]="['/etudiants', etudiant.id]" class="btn-ghost">Details</a>
+                  <a [routerLink]="['/etudiants/modifier', etudiant.id]" class="btn-ghost">Modifier</a>
+                  <button type="button" class="btn-danger" (click)="deleteEtudiant(etudiant)">Supprimer</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="!isLoading && !errorMessage && !filteredEtudiants.length" class="empty-state">
+        <h3>Aucun etudiant trouve</h3>
+        <p>Essayez un autre filtre ou ajoutez un nouvel etudiant.</p>
+        <a routerLink="/etudiants/ajouter" class="btn-primary">Ajouter un etudiant</a>
+      </div>
+    </section>
+  </div>
+</section>
